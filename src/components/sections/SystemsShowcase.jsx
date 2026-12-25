@@ -229,12 +229,35 @@ const SystemsShowcase = ({ section, isDark, index, onOpenImages }) => (
           maxTilt={6}
           lift={-4}
           spotlightColor={isDark ? 'rgba(168, 85, 247, 0.12)' : 'rgba(168, 85, 247, 0.07)'}
-          className={`relative overflow-hidden block rounded-xl border p-5 transition-colors duration-300 cursor-pointer ${
+          className={`relative overflow-hidden block rounded-xl border p-5 transition-colors duration-300 ${
             isDark
               ? 'bg-slate-800/50 border-purple-800/25 hover:border-purple-500/40 hover:shadow-glow-purple'
               : 'bg-white border-gray-200 hover:border-purple-400/50 shadow-sm hover:shadow-md'
           }`}
         >
+          {project.image && (
+            <div
+              onClick={() =>
+                onOpenImages?.({
+                  urls: [project.image],
+                  alt: project.name,
+                  titles: [project.name],
+                })
+              }
+              className={`group/thumb mb-3 rounded-lg overflow-hidden border cursor-zoom-in ${
+                isDark ? 'border-slate-700/70 bg-slate-900/60' : 'border-gray-200 bg-gray-50'
+              }`}
+            >
+              <PhotoSlot
+                src={project.image}
+                alt={project.name}
+                isDark={isDark}
+                label={project.name}
+                rounded="rounded-none"
+                className="w-full aspect-[16/10] object-cover object-top transition-transform duration-500 group-hover/thumb:scale-105"
+              />
+            </div>
+          )}
           <div className="flex items-center justify-between mb-2">
             <h5 className={`font-display font-semibold ${isDark ? 'text-white' : 'text-gray-900'}`}>
               {project.name}

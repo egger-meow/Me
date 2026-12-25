@@ -191,7 +191,7 @@ const Hero = ({ data, isDark, onDownloadPDF }) => {
                 : 'bg-white border-gray-200 hover:border-emerald-400/60 shadow-sm'
             }`}
           >
-            <div className={`font-display text-2xl font-bold tabular-nums ${
+            <div className={`font-display text-lg sm:text-xl md:text-2xl font-bold tabular-nums ${
               isDark ? 'text-emerald-300' : 'text-emerald-600'
             }`}>
               <CountUp value={stat.value} />
